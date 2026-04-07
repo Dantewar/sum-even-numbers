@@ -2,7 +2,7 @@ function sumEvenNumbers(arr) {
   let sum = 0;
 
   for (let i = 0; i < arr.length; i++) {
-    if (arr[i] % 2 === 0) {
+    if (!isNaN(arr[i]) && arr[i] % 2 === 0) {
       sum += arr[i];
     }
   }
@@ -12,6 +12,12 @@ function sumEvenNumbers(arr) {
 
 document.getElementById("btn").addEventListener("click", () => {
   const input = document.getElementById("numbersInput").value;
+
+  if (!input) {
+    document.getElementById("result").textContent = "Enter numbers!";
+    return;
+  }
+
   const numbers = input.split(",").map(n => Number(n));
 
   const result = sumEvenNumbers(numbers);
