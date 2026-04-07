@@ -9,3 +9,12 @@ function sumEvenNumbers(arr) {
 
   return sum;
 }
+
+document.getElementById("btn").addEventListener("click", () => {
+  const input = document.getElementById("numbersInput").value;
+  const numbers = input.split(",").map(n => Number(n));
+
+  const result = sumEvenNumbers(numbers);
+
+  document.getElementById("result").textContent = `Sum: ${result}`;
+});
